@@ -4,6 +4,8 @@
 .env.*.local
 Code de base de donner.txt
 .local_private/
+PROJECT_CONTEXT.md
+PROJECT_RATIONALE.md
 
 # Logs
 logs
