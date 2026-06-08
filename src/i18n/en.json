@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "visualizer": "Visualizer",
+    "exercises": "Exercises",
+    "dashboard": "Dashboard",
+    "sandbox": "Sandbox",
+    "exam": "Exam mode"
+  },
+  "home": {
+    "heroTitle": "Algorithms,seen from the inside.",
+    "heroSubtitle": "Interactive platform aligned with the official Tronc Commun curriculum — Module 3, Morocco 2005",
+    "ctaStart": "Get Started",
+    "ctaVisualize": "Visualize an algo"
+  },
+  "common": {
+    "previous": "Previous",
+    "next": "Next",
+    "tryInVisualizer": "Try in Visualizer",
+    "back": "Back"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "cours": "Cours",
+    "visualiseur": "Visualiseur",
+    "exercices": "Exercices",
+    "dashboard": "Tableau de bord",
+    "sandbox": "Bac à sable",
+    "exam": "Mode examen"
+  },
+  "home": {
+    "heroTitle": "L'algorithmique,vu de l'intérieur.",
+    "heroSubtitle": "Plateforme interactive conforme au programme officiel Tronç Commun — Module 3, Maroc 2005",
+    "ctaStart": "Commencer",
+    "ctaVisualize": "Visualiser un algo",
+    "features": {
+      "courses": {
+        "title": "Cours structurés",
+        "desc": "4 leçons alignées sur les IO. Variables, types, instructions, sélection.",
+        "tag": "4 leçons"
+      },
+      "visualizer": {
+        "title": "Visualiseur pas à pas",
+        "desc": "Exécute ton algorithme ligne par ligne. Vois les variables changer en mémoire.",
+        "tag": "Interactif"
+      },
+      "exercises": {
+        "title": "Exercices autocorrigés",
+        "desc": "QCM, algorithmes à trous, traces d'exécution, exercice libres.",
+        "tag": "12 exercices"
+      },
+      "dashboard": {
+        "title": "Tableau de bord",
+        "desc": "Suis ta progression, tes scores et tes erreurs fréquentes.",
+        "tag": "Nouveau"
+      },
+      "sandbox": {
+        "title": "Bac à sable",
+        "desc": "Zone de code libre. Expérimente sans contrainte.",
+        "tag": "Pro"
+      },
+      "exam": {
+        "title": "Mode examen",
+        "desc": "Simule une épreuve avec chronomètre. Réponses verrouillées jusqu'à la fin.",
+        "tag": "Examen"
+      }
+    },
+    "topics": {
+      "variable": "Variable",
+      "constante": "Constante",
+      "entier": "Entier",
+      "reel": "Réel",
+      "chaine": "Chaîne",
+      "booleen": "Booléen",
+      "lire": "Lire",
+      "ecrire": "Écrire",
+      "affectation": "Affectation",
+      "sequentielle": "Séquentielle",
+      "selective": "Sélective",
+      "sinonsi": "SinonSi",
+      "transcription": "Transcription",
+      "operateurs": "Opérateurs",
+      "expressions": "Expressions booléennes"
+    }
+  },
+  "cours": {
+    "moduleTitle": "MODULE 3 — Algorithmique",
+    "progress": "{{done}}/{{total}} leçons",
+    "lessons": {
+      "variables": "Notions de variables et types",
+      "readWrite": "Instructions simples: lecture, écriture et affectation",
+      "sequential": "Structure séquentielle",
+      "selective": "Structure sélective"
+    },
+    "tags": {
+      "entier": "Entier",
+      "reel": "Réel",
+      "chaine": "Chaîne",
+      "booleen": "Booléen"
+    },
+    "duration": "{{min}} min"
+  },
+  "visualizer": {
+    "run": "Exécuter",
+    "step": "Pas suivant",
+    "pause": "Pause",
+    "end": "Jusqu'à fin",
+    "reset": "Réinitialiser",
+    "speed": "Vitesse",
+    "examples": "Exemples",
+    "output": "Sortie",
+    "input": "Entrée",
+    "memory": "Mémoire",
+    "trace": "Trace",
+    "export": "Exporter"
+  },
+  "exercises": {
+    "title": "Exercices",
+    "progress": "{{done}}/{{total}} effectués",
+    "correct": "Correct !",
+    "incorrect": "Incorrect",
+    "submit": "Valider",
+    "hint": "Indice",
+    "explanation": "Explication"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "exercisesDone": "Exercices faits",
+    "lessonsDone": "Leçons vues",
+    "score": "Score",
+    "activity": "Activité",
+    "mistakes": "Erreurs fréquentes",
+    "recommendations": "Recommandations"
+  },
+  "common": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "tryInVisualizer": "Essayer dans le Visualiseur",
+    "back": "Retour"
+  }
+}

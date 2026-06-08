@@ -1,0 +1,113 @@
+@startuml AlgoVisual - Diagramme de cas d'utilisation
+title Diagramme de cas d'utilisation — AlgoVisual
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+
+actor "Visiteur"  as Visitor
+actor "Élève"     as Student
+actor "Enseignant\n(Admin)" as Admin
+
+Student --|> Visitor
+Admin   --|> Visitor
+
+rectangle "AlgoVisual" {
+
+  package "Accès" {
+    usecase "Consulter la page d'accueil"   as UC_Home
+    usecase "S'inscrire"                    as UC_Register
+    usecase "Se connecter"                  as UC_Login
+    usecase "Se déconnecter"                as UC_Logout
+    usecase "Réinitialiser son mot de passe" as UC_Reset
+    usecase "Changer le thème / la langue"  as UC_Theme
+  }
+
+  package "Apprentissage" {
+    usecase "Consulter un cours"            as UC_Lesson
+    usecase "Marquer un cours comme terminé" as UC_LessonDone
+  }
+
+  package "Visualiseur" {
+    usecase "Écrire un algorithme"          as UC_Write
+    usecase "Vérifier la syntaxe (auto)"    as UC_Syntax
+    usecase "Exécuter l'algorithme"         as UC_Run
+    usecase "Exécuter pas à pas"            as UC_Step
+    usecase "Charger un exemple"            as UC_Tpl
+    usecase "Ouvrir / Enregistrer un fichier" as UC_Save
+    usecase "Annuler / Rétablir (Undo/Redo)" as UC_Undo
+  }
+
+  package "Exercices" {
+    usecase "Faire un QCM"                  as UC_MCQ
+    usecase "Compléter un algorithme"       as UC_Fill
+    usecase "Résoudre un problème"          as UC_Problem
+    usecase "Trouver un bug"                as UC_Bug
+    usecase "Voir le score / les points"    as UC_Score
+    usecase "Marquer l'exercice comme terminé" as UC_ExDone
+  }
+
+  package "Suivi élève" {
+    usecase "Consulter mon tableau de bord" as UC_Dashboard
+    usecase "Voir ma progression par concept" as UC_Concept
+    usecase "Voir mon activité (30 j)"      as UC_Activity
+    usecase "Voir mes points"               as UC_Points
+  }
+
+  package "Espace enseignant" {
+    usecase "Voir la vue d'ensemble de la classe" as UC_AdminOverview
+    usecase "Voir la fiche d'un élève"       as UC_AdminStudent
+    usecase "Voir le détail des exercices faits / non faits" as UC_AdminDrill
+    usecase "Supprimer un élève"             as UC_AdminDelete
+    usecase "Créer un exercice"              as UC_AdminCreate
+    usecase "Modifier un exercice"           as UC_AdminEdit
+    usecase "Supprimer un exercice"          as UC_AdminDeleteEx
+  }
+}
+
+' ── Visiteur (anonyme) ──────────────────────────────────────
+Visitor --> UC_Home
+Visitor --> UC_Register
+Visitor --> UC_Login
+Visitor --> UC_Reset
+Visitor --> UC_Theme
+
+' ── Élève ───────────────────────────────────────────────────
+Student --> UC_Logout
+Student --> UC_Lesson
+Student --> UC_LessonDone
+Student --> UC_Write
+Student --> UC_Run
+Student --> UC_Step
+Student --> UC_Tpl
+Student --> UC_Save
+Student --> UC_Undo
+Student --> UC_MCQ
+Student --> UC_Fill
+Student --> UC_Problem
+Student --> UC_Bug
+Student --> UC_Score
+Student --> UC_ExDone
+Student --> UC_Dashboard
+Student --> UC_Concept
+Student --> UC_Activity
+Student --> UC_Points
+
+' ── Admin ───────────────────────────────────────────────────
+Admin --> UC_AdminOverview
+Admin --> UC_AdminStudent
+Admin --> UC_AdminDrill
+Admin --> UC_AdminDelete
+Admin --> UC_AdminCreate
+Admin --> UC_AdminEdit
+Admin --> UC_AdminDeleteEx
+
+' ── Relations include/extend ────────────────────────────────
+UC_Run    .> UC_Syntax : <<include>>
+UC_Step   .> UC_Syntax : <<include>>
+UC_Problem .> UC_Write : <<include>>
+UC_ExDone  .> UC_Score : <<extend>>
+UC_AdminStudent .> UC_AdminDrill : <<include>>
+
+@enduml

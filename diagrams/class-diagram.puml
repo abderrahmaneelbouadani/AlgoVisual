@@ -1,0 +1,263 @@
+@startuml AlgoVisual - Diagramme de classes
+title Diagramme de classes — AlgoVisual
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+' ════════════════════════════════════════════════════════════
+' DOMAINE — entités métier
+' ════════════════════════════════════════════════════════════
+package "Domaine" <<Rectangle>> {
+
+  enum Role {
+    student
+    admin
+  }
+
+  class Profile {
+    +id : UUID
+    +fullName : String
+    +email : String
+    +role : Role
+    +createdAt : Date
+  }
+
+  class Progress {
+    +userId : UUID
+    +completedLessons : String[]
+    +completedExercises : String[]
+    +scores : Map<String, int>
+    +activityHistory : Map<Date, int>
+    +mistakes : Map<String, String[]>
+    +badges : String[]
+    +updatedAt : Date
+    --
+    +markLessonDone(lessonId)
+    +markExerciseDone(exerciseId, score)
+    +totalEarnedPoints() : int
+    +currentStreak() : int
+  }
+
+  abstract class Exercise {
+    +id : String
+    +title : String
+    +concept : String
+    +difficulty : String   ' facile | moyen | difficile
+    +estimatedMinutes : int
+    +type : String
+  }
+
+  class MCQ {
+    +question : String
+    +options : String[]
+    +correctIndex : int
+  }
+
+  class FillBlanks {
+    +question : String
+    +template : String
+    +blanks : Blank[]
+  }
+
+  class Blank {
+    +index : int
+    +answer : String
+  }
+
+  class Problem {
+    +statement : String
+    +sampleInput : String
+    +sampleOutput : String
+  }
+
+  class BugFix {
+    +brokenCode : String
+    +explanation : String
+  }
+
+  Exercise <|-- MCQ
+  Exercise <|-- FillBlanks
+  Exercise <|-- Problem
+  Exercise <|-- BugFix
+  FillBlanks "1" *-- "*" Blank
+
+  class Lesson {
+    +id : String
+    +number : int
+    +titleKey : String
+    +subtitle : String
+    +duration : int
+    +concepts : Concept[]
+    +examples : String[]
+  }
+
+  class Concept {
+    +id : String
+    +title : String
+  }
+
+  Lesson "1" *-- "*" Concept
+  Concept "1" -- "*" Exercise : groups
+
+  Profile "1" -- "1" Progress : has >
+  Profile -- Role
+}
+
+' ════════════════════════════════════════════════════════════
+' COMPILATEUR — interpréteur de pseudocode
+' ════════════════════════════════════════════════════════════
+package "Compiler" <<Rectangle>> {
+
+  class Compiler <<service>> {
+    +validateSyntax(code : String) : SyntaxResult
+    +executeAlgorithm(code, onInput, onOutput, onStep) : ExecutionResult
+    +highlight(code : String) : String
+    -evalExpr(expr, vars)
+    -evalCond(cond, vars) : Boolean
+    -parseValue(raw, expectedType)
+    -validateAssignment(value, type, varName)
+  }
+
+  class SyntaxResult {
+    +valid : Boolean
+    +error : String
+    +line : int
+  }
+
+  class ExecutionResult {
+    +output : String[]
+    +variables : Map<String, Variable>
+    +error : String
+    +isFinished : Boolean
+  }
+
+  class Variable {
+    +value : any
+    +type : String   ' entier | reel | chaine | caractere | booleen
+  }
+
+  ExecutionResult "1" *-- "*" Variable
+
+  interface OnStep <<callback>> {
+    +(lineIdx : int, vars, types) : Promise<void>
+  }
+
+  Compiler ..> SyntaxResult
+  Compiler ..> ExecutionResult
+  Compiler ..> OnStep : uses
+}
+
+' ════════════════════════════════════════════════════════════
+' STORES — état global (Zustand)
+' ════════════════════════════════════════════════════════════
+package "Stores (Zustand)" <<Rectangle>> {
+
+  class AuthStore <<store>> {
+    +user : String?
+    +userId : UUID?
+    +role : Role?
+    +initialized : Boolean
+    --
+    +init()
+    +login(email, password) : Result
+    +register(firstName, lastName, email, password) : Result
+    +logout()
+    +requestPasswordReset(email)
+    +resendConfirmation(email)
+  }
+
+  class SettingsStore <<store>> {
+    +theme : String  ' dark | light
+    +language : String  ' fr | en
+    +code : String
+    +output : String[]
+    +autoCompil : Boolean
+    --
+    +setTheme(theme)
+    +setLanguage(lang)
+    +setCode(code)
+  }
+
+  class ProgressStore <<store>> {
+    +completedLessons : Set<String>
+    +completedExercises : Set<String>
+    +scores : Map<String, int>
+    +activityHistory : Map<Date, int>
+    +badges : Set<String>
+    --
+    +loadUserProgress(userId)
+    +markLessonDone(lessonId)
+    +markExerciseDone(exerciseId, score)
+    +recordActivity(date)
+    +awardBadge(badgeId)
+  }
+}
+
+' ════════════════════════════════════════════════════════════
+' UI — pages et composants
+' ════════════════════════════════════════════════════════════
+package "Pages UI" <<Rectangle>> {
+  class Login        <<page>>
+  class Home         <<page>>
+  class Cours        <<page>>
+  class Visualiseur  <<page>>
+  class Exercices    <<page>>
+  class Dashboard    <<page>>
+  class Settings     <<page>>
+  class Admin        <<page>>
+}
+
+package "Composants" <<Rectangle>> {
+  class Header
+  class StudentDetail
+  class AdminOverview
+  class ExerciseModal
+  class ConceptAccordion
+  class ExerciseRow
+}
+
+' ════════════════════════════════════════════════════════════
+' INFRASTRUCTURE — Supabase
+' ════════════════════════════════════════════════════════════
+package "Supabase" <<Cloud>> {
+  class SupabaseClient <<external>> {
+    +auth
+    +rpc(name, params)
+    +from(table)
+  }
+  class AuthService <<external>>
+  class PostgresDB  <<external>>
+  SupabaseClient -- AuthService
+  SupabaseClient -- PostgresDB
+}
+
+' ════════════════════════════════════════════════════════════
+' DÉPENDANCES PRINCIPALES
+' ════════════════════════════════════════════════════════════
+Login        --> AuthStore
+Login        --> SettingsStore
+Home         --> SettingsStore
+Cours        --> ProgressStore
+Visualiseur  --> Compiler
+Visualiseur  --> SettingsStore
+Visualiseur  --> ProgressStore
+Exercices    --> ProgressStore
+Exercices    --> ExerciseModal
+ExerciseModal --> ConceptAccordion
+ConceptAccordion --> ExerciseRow
+Dashboard    --> ProgressStore
+Admin        --> ProgressStore
+Admin        --> StudentDetail
+Admin        --> AdminOverview
+StudentDetail --> Profile
+StudentDetail --> Progress
+StudentDetail --> Exercise
+
+AuthStore       --> SupabaseClient
+ProgressStore   --> SupabaseClient
+SupabaseClient ..> Profile
+SupabaseClient ..> Progress
+SupabaseClient ..> Exercise
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml AlgoVisual - Sequence: Connexion
+title Diagramme de séquence — Connexion (Login)
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Élève" as User
+participant ":Login.tsx"      as Page
+participant ":AuthStore"      as Auth
+participant ":SupabaseClient" as Supa
+database    "auth.users\n+ profiles\n(PostgreSQL)" as DB
+participant ":ProgressStore"  as Prog
+
+User    ->  Page : saisit email + mot de passe\nclic "Se connecter"
+activate Page
+Page    ->  Auth : login(email, password)
+activate Auth
+Auth    ->  Supa : auth.signInWithPassword(...)
+activate Supa
+Supa    ->  DB   : SELECT user WHERE email = ?
+DB      -->  Supa : user row + encrypted_password
+Supa    -->  Auth : { session, user }
+deactivate Supa
+
+alt Identifiants invalides
+  Auth  ->  Supa : rpc('auto_confirm_signup', email)
+  Supa  ->  DB   : UPDATE auth.users SET email_confirmed_at = NOW()
+  Auth  ->  Supa : auth.signInWithPassword(...) (retry)
+  Supa  -->  Auth : { session, user }
+end
+
+Auth    ->  Supa : from('profiles').select().eq(id)
+Supa    ->  DB   : SELECT * FROM profiles
+DB      --> Supa : { fullName, role }
+Supa    --> Auth : profile
+
+Auth    -->  Page : { ok: true, role }
+deactivate Auth
+
+Page    ->  Prog : loadUserProgress(userId)
+activate Prog
+Prog    ->  Supa : from('progress').select().eq(user_id)
+Supa    ->  DB   : SELECT * FROM progress
+DB      --> Supa : { completedLessons, scores, ... }
+Supa    --> Prog : data
+deactivate Prog
+
+Page    -->  User : redirection vers /\n(ou /admin si role=admin)
+deactivate Page
+
+@enduml

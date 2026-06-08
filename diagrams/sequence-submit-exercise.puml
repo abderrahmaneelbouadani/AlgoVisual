@@ -1,0 +1,45 @@
+@startuml AlgoVisual - Sequence: Soumission d'exercice
+title Diagramme de séquence — Soumission d'un QCM
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Élève" as User
+participant ":Exercices.tsx"     as Page
+participant ":ExerciseModal"     as Modal
+participant ":ProgressStore"     as Prog
+participant ":SupabaseClient"    as Supa
+database    "progress\n(PostgreSQL)" as DB
+
+User -> Page : clic sur un exercice
+activate Page
+Page -> Modal : openExercise(ex)
+activate Modal
+Modal --> User : afficher le QCM
+
+User -> Modal : sélectionne une réponse
+User -> Modal : clic "Valider"
+
+Modal -> Modal : score = (réponse == correctIndex) ? 100 : 0
+Modal -> Prog  : markExerciseDone(ex.id, score)
+activate Prog
+
+Prog -> Prog : completedExercises.add(ex.id)
+Prog -> Prog : scores[ex.id] = score
+Prog -> Prog : badge "first-problem" si applicable
+Prog -> Supa : from('progress').upsert({...})
+activate Supa
+Supa -> DB   : INSERT/UPDATE progress
+DB   --> Supa : ok
+Supa --> Prog : ok
+deactivate Supa
+deactivate Prog
+
+Modal --> User : affiche score + points pondérés\n(facile=10, moyen=25, difficile=50)
+User  -> Modal : clic "Suivant" ou ferme
+deactivate Modal
+
+Page --> User : étoiles de maîtrise mises à jour\nbadge points/total recalculé
+deactivate Page
+
+@enduml

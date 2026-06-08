@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global dark mode fallback - applied when html has "dark" class */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0C0E14;
+  color: #f3f4f6;
+}
+
+.dark .card {
+  background-color: #131620;
+  border-color: #1f2937;
+}
+
+.dark .card-hover:hover {
+  background-color: #1A1D2E;
+}
+
+.dark .text-primary {
+  color: #f3f4f6;
+}
+
+.dark .text-secondary {
+  color: #9ca3af;
+}
+
+.dark .text-muted {
+  color: #6b7280;
+}
+
+.dark .border-default {
+  border-color: #1f2937;
+}
+
+.dark .bg-default {
+  background-color: #131620;
+}
+
+.dark .bg-hover:hover {
+  background-color: #1A1D2E;
+}
+
+.dark .accent {
+  color: #818cf8;
+  background-color: #6366f1;
+}
+
+.dark .success {
+  color: #34d399;
+}
+
+.dark .text-primary {
+  color: #e2e8f0;
+}
+
+.dark .text-secondary {
+  color: #94a3b8;
+}
+
+.dark .text-muted {
+  color: #475569;
+}
+
+.dark .card {
+  background-color: #131620;
+}
+
+.dark .card-interactive {
+  background-color: #131620;
+}
+
+.dark .card-interactive:hover {
+  background-color: #1a1d2e;
+}
+
+.dark button:disabled {
+  opacity: 0.5;
+}
+
+/* ── Pseudocode syntax highlighting ─────────────────────────────────────────
+   Short class names emitted by language.ts highlight().
+   Dark variants use the `.dark` class on <html>/<body> set by App.tsx.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* keywords  (Algorithme, Si, Pour, Debut, Fin …) */
+.kw { color: #8b5cf6; font-weight: 600; }
+.dark .kw { color: #a78bfa; }
+
+/* data types  (Entier, Reel, Chaine, Booleen …) */
+.tp { color: #0ea5e9; }
+.dark .tp { color: #38bdf8; }
+
+/* built-in I/O  (Lire, Ecrire, Racine …) */
+.bi { color: #3b82f6; font-weight: 500; }
+.dark .bi { color: #60a5fa; }
+
+/* boolean literals  (vrai, faux) */
+.bl { color: #d97706; }
+.dark .bl { color: #fbbf24; }
+
+/* numeric literals */
+.nm { color: #d97706; }
+.dark .nm { color: #fbbf24; }
+
+/* string literals */
+.st { color: #059669; }
+.dark .st { color: #34d399; }
+
+/* assignment arrow  <- */
+.as { color: #ea580c; font-weight: 700; }
+.dark .as { color: #fb923c; }
+
+/* operators  + - * / = < > <= >= <> */
+.op { color: #dc2626; }
+.dark .op { color: #f87171; }
+
+/* comments  // … */
+.cm { color: #6b7280; font-style: italic; }
+.dark .cm { color: #9ca3af; }
+
+/* punctuation  ; , ( ) : */
+.pu { color: #64748b; }
+.dark .pu { color: #94a3b8; }
+
+/* Legacy names kept for any existing code that references them */
+.keyword  { color: #8b5cf6; font-weight: 500; }
+.dark .keyword  { color: #a78bfa; }
+.string   { color: #059669; }
+.dark .string   { color: #34d399; }
+.comment  { color: #6b7280; font-style: italic; }
+.dark .comment  { color: #9ca3af; }
+.number   { color: #d97706; }
+.dark .number   { color: #fbbf24; }
+.operator { color: #dc2626; }
+.dark .operator { color: #f87171; }
+
+/* Light-mode overrides */
+.light-mode {
+  color-scheme: light;
+}
+
+.light-mode .kw      { color: #7c3aed; }
+.light-mode .tp      { color: #0284c7; }
+.light-mode .bi      { color: #2563eb; }
+.light-mode .bl      { color: #b45309; }
+.light-mode .nm      { color: #b45309; }
+.light-mode .st      { color: #047857; }
+.light-mode .as      { color: #c2410c; }
+.light-mode .op      { color: #b91c1c; }
+.light-mode .cm      { color: #6b7280; }
+.light-mode .pu      { color: #475569; }
+.light-mode .keyword  { color: #7c3aed; }
+.light-mode .string   { color: #047857; }
+.light-mode .comment  { color: #6b7280; }
+.light-mode .number   { color: #b45309; }
+.light-mode .operator { color: #b91c1c; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.light-mode ::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+}
+
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Hide scrollbar but keep horizontal scrolling.  Used on the tab strip
+   that needs to scroll on mobile without taking 8 px of vertical space. */
+.scrollbar-none {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* old IE/Edge */
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;                  /* Chrome / Safari / new Edge */
+}

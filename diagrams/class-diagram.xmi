@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1"
+         xmlns:xmi="http://schema.omg.org/spec/XMI/2.1"
+         xmlns:uml="http://schema.omg.org/spec/UML/2.1.2"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <xmi:Documentation exporter="hand-authored for AlgoVisual" exporterVersion="1.0"/>
+
+  <uml:Model xmi:id="model_AlgoVisual" name="AlgoVisual">
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Domaine                                            -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_domain" name="Domaine">
+
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="enum_Role" name="Role">
+        <ownedLiteral xmi:id="role_student" name="student"/>
+        <ownedLiteral xmi:id="role_admin"   name="admin"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Profile" name="Profile">
+        <ownedAttribute xmi:id="Profile_id"        name="id"        type="String"/>
+        <ownedAttribute xmi:id="Profile_fullName"  name="fullName"  type="String"/>
+        <ownedAttribute xmi:id="Profile_email"     name="email"     type="String"/>
+        <ownedAttribute xmi:id="Profile_role"      name="role"      type="enum_Role"/>
+        <ownedAttribute xmi:id="Profile_createdAt" name="createdAt" type="Date"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Progress" name="Progress">
+        <ownedAttribute xmi:id="Progress_userId"              name="userId"              type="String"/>
+        <ownedAttribute xmi:id="Progress_completedLessons"    name="completedLessons"    type="String[]"/>
+        <ownedAttribute xmi:id="Progress_completedExercises"  name="completedExercises"  type="String[]"/>
+        <ownedAttribute xmi:id="Progress_scores"              name="scores"              type="Map"/>
+        <ownedAttribute xmi:id="Progress_activityHistory"     name="activityHistory"     type="Map"/>
+        <ownedAttribute xmi:id="Progress_mistakes"            name="mistakes"            type="Map"/>
+        <ownedAttribute xmi:id="Progress_badges"              name="badges"              type="String[]"/>
+        <ownedAttribute xmi:id="Progress_updatedAt"           name="updatedAt"           type="Date"/>
+        <ownedOperation xmi:id="Progress_markLessonDone"      name="markLessonDone"/>
+        <ownedOperation xmi:id="Progress_markExerciseDone"    name="markExerciseDone"/>
+        <ownedOperation xmi:id="Progress_totalEarnedPoints"   name="totalEarnedPoints"/>
+        <ownedOperation xmi:id="Progress_currentStreak"       name="currentStreak"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Exercise" name="Exercise" isAbstract="true">
+        <ownedAttribute xmi:id="Exercise_id"               name="id"               type="String"/>
+        <ownedAttribute xmi:id="Exercise_title"            name="title"            type="String"/>
+        <ownedAttribute xmi:id="Exercise_concept"          name="concept"          type="String"/>
+        <ownedAttribute xmi:id="Exercise_difficulty"       name="difficulty"       type="String"/>
+        <ownedAttribute xmi:id="Exercise_estimatedMinutes" name="estimatedMinutes" type="int"/>
+        <ownedAttribute xmi:id="Exercise_type"             name="type"             type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_MCQ" name="MCQ">
+        <generalization xmi:id="gen_MCQ"        general="cls_Exercise"/>
+        <ownedAttribute xmi:id="MCQ_question"     name="question"     type="String"/>
+        <ownedAttribute xmi:id="MCQ_options"      name="options"      type="String[]"/>
+        <ownedAttribute xmi:id="MCQ_correctIndex" name="correctIndex" type="int"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_FillBlanks" name="FillBlanks">
+        <generalization xmi:id="gen_FillBlanks" general="cls_Exercise"/>
+        <ownedAttribute xmi:id="FillBlanks_question" name="question" type="String"/>
+        <ownedAttribute xmi:id="FillBlanks_template" name="template" type="String"/>
+        <ownedAttribute xmi:id="FillBlanks_blanks"   name="blanks"   type="cls_Blank" aggregation="composite"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Blank" name="Blank">
+        <ownedAttribute xmi:id="Blank_index"  name="index"  type="int"/>
+        <ownedAttribute xmi:id="Blank_answer" name="answer" type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Problem" name="Problem">
+        <generalization xmi:id="gen_Problem"    general="cls_Exercise"/>
+        <ownedAttribute xmi:id="Problem_statement"    name="statement"    type="String"/>
+        <ownedAttribute xmi:id="Problem_sampleInput"  name="sampleInput"  type="String"/>
+        <ownedAttribute xmi:id="Problem_sampleOutput" name="sampleOutput" type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_BugFix" name="BugFix">
+        <generalization xmi:id="gen_BugFix"     general="cls_Exercise"/>
+        <ownedAttribute xmi:id="BugFix_brokenCode"  name="brokenCode"  type="String"/>
+        <ownedAttribute xmi:id="BugFix_explanation" name="explanation" type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Lesson" name="Lesson">
+        <ownedAttribute xmi:id="Lesson_id"        name="id"        type="String"/>
+        <ownedAttribute xmi:id="Lesson_number"    name="number"    type="int"/>
+        <ownedAttribute xmi:id="Lesson_titleKey"  name="titleKey"  type="String"/>
+        <ownedAttribute xmi:id="Lesson_subtitle"  name="subtitle"  type="String"/>
+        <ownedAttribute xmi:id="Lesson_duration"  name="duration"  type="int"/>
+        <ownedAttribute xmi:id="Lesson_concepts"  name="concepts"  type="cls_Concept" aggregation="composite"/>
+        <ownedAttribute xmi:id="Lesson_examples"  name="examples"  type="String[]"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Concept" name="Concept">
+        <ownedAttribute xmi:id="Concept_id"    name="id"    type="String"/>
+        <ownedAttribute xmi:id="Concept_title" name="title" type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="assoc_Profile_Progress">
+        <memberEnd xmi:idref="Profile_progress"/>
+        <memberEnd xmi:idref="Progress_owner"/>
+        <ownedEnd  xmi:id="Profile_progress" name="progress" type="cls_Progress"/>
+        <ownedEnd  xmi:id="Progress_owner"   name="owner"    type="cls_Profile"/>
+      </packagedElement>
+
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Compiler                                            -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_compiler" name="Compiler">
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Compiler" name="Compiler">
+        <ownedOperation xmi:id="Compiler_validateSyntax"   name="validateSyntax"/>
+        <ownedOperation xmi:id="Compiler_executeAlgorithm" name="executeAlgorithm"/>
+        <ownedOperation xmi:id="Compiler_highlight"        name="highlight"/>
+        <ownedOperation xmi:id="Compiler_evalExpr"         name="evalExpr"           visibility="private"/>
+        <ownedOperation xmi:id="Compiler_evalCond"         name="evalCond"           visibility="private"/>
+        <ownedOperation xmi:id="Compiler_parseValue"       name="parseValue"         visibility="private"/>
+        <ownedOperation xmi:id="Compiler_validateAssignment" name="validateAssignment" visibility="private"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_SyntaxResult" name="SyntaxResult">
+        <ownedAttribute xmi:id="SyntaxResult_valid" name="valid" type="Boolean"/>
+        <ownedAttribute xmi:id="SyntaxResult_error" name="error" type="String"/>
+        <ownedAttribute xmi:id="SyntaxResult_line"  name="line"  type="int"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_ExecutionResult" name="ExecutionResult">
+        <ownedAttribute xmi:id="ExecutionResult_output"     name="output"     type="String[]"/>
+        <ownedAttribute xmi:id="ExecutionResult_variables"  name="variables"  type="cls_Variable" aggregation="composite"/>
+        <ownedAttribute xmi:id="ExecutionResult_error"      name="error"      type="String"/>
+        <ownedAttribute xmi:id="ExecutionResult_isFinished" name="isFinished" type="Boolean"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Variable" name="Variable">
+        <ownedAttribute xmi:id="Variable_value" name="value" type="Object"/>
+        <ownedAttribute xmi:id="Variable_type"  name="type"  type="String"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Interface" xmi:id="cls_OnStep" name="OnStep">
+        <ownedOperation xmi:id="OnStep_call" name="call"/>
+      </packagedElement>
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Stores (Zustand)                                   -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_stores" name="Stores">
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_AuthStore" name="AuthStore">
+        <ownedAttribute xmi:id="AuthStore_user"        name="user"        type="String"/>
+        <ownedAttribute xmi:id="AuthStore_userId"      name="userId"      type="String"/>
+        <ownedAttribute xmi:id="AuthStore_role"        name="role"        type="enum_Role"/>
+        <ownedAttribute xmi:id="AuthStore_initialized" name="initialized" type="Boolean"/>
+        <ownedOperation xmi:id="AuthStore_init"                name="init"/>
+        <ownedOperation xmi:id="AuthStore_login"               name="login"/>
+        <ownedOperation xmi:id="AuthStore_register"            name="register"/>
+        <ownedOperation xmi:id="AuthStore_logout"              name="logout"/>
+        <ownedOperation xmi:id="AuthStore_requestPasswordReset" name="requestPasswordReset"/>
+        <ownedOperation xmi:id="AuthStore_resendConfirmation"   name="resendConfirmation"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_SettingsStore" name="SettingsStore">
+        <ownedAttribute xmi:id="SettingsStore_theme"      name="theme"      type="String"/>
+        <ownedAttribute xmi:id="SettingsStore_language"   name="language"   type="String"/>
+        <ownedAttribute xmi:id="SettingsStore_code"       name="code"       type="String"/>
+        <ownedAttribute xmi:id="SettingsStore_output"     name="output"     type="String[]"/>
+        <ownedAttribute xmi:id="SettingsStore_autoCompil" name="autoCompil" type="Boolean"/>
+        <ownedOperation xmi:id="SettingsStore_setTheme"    name="setTheme"/>
+        <ownedOperation xmi:id="SettingsStore_setLanguage" name="setLanguage"/>
+        <ownedOperation xmi:id="SettingsStore_setCode"     name="setCode"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_ProgressStore" name="ProgressStore">
+        <ownedAttribute xmi:id="ProgressStore_completedLessons"   name="completedLessons"   type="String[]"/>
+        <ownedAttribute xmi:id="ProgressStore_completedExercises" name="completedExercises" type="String[]"/>
+        <ownedAttribute xmi:id="ProgressStore_scores"             name="scores"             type="Map"/>
+        <ownedAttribute xmi:id="ProgressStore_activityHistory"    name="activityHistory"    type="Map"/>
+        <ownedAttribute xmi:id="ProgressStore_badges"             name="badges"             type="String[]"/>
+        <ownedOperation xmi:id="ProgressStore_loadUserProgress"  name="loadUserProgress"/>
+        <ownedOperation xmi:id="ProgressStore_markLessonDone"    name="markLessonDone"/>
+        <ownedOperation xmi:id="ProgressStore_markExerciseDone"  name="markExerciseDone"/>
+        <ownedOperation xmi:id="ProgressStore_recordActivity"    name="recordActivity"/>
+        <ownedOperation xmi:id="ProgressStore_awardBadge"        name="awardBadge"/>
+      </packagedElement>
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Pages UI                                            -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_pages" name="Pages UI">
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Login"        name="Login"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Home"         name="Home"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Cours"        name="Cours"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Visualiseur"  name="Visualiseur"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Exercices"    name="Exercices"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Dashboard"    name="Dashboard"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Settings"     name="Settings"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Admin"        name="Admin"/>
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Composants                                          -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_components" name="Composants">
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_Header"           name="Header"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_StudentDetail"    name="StudentDetail"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_AdminOverview"    name="AdminOverview"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_ExerciseModal"    name="ExerciseModal"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_ConceptAccordion" name="ConceptAccordion"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_ExerciseRow"      name="ExerciseRow"/>
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PACKAGE: Supabase                                            -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_supabase" name="Supabase">
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_SupabaseClient" name="SupabaseClient">
+        <ownedAttribute xmi:id="SupabaseClient_auth" name="auth" type="Object"/>
+        <ownedOperation xmi:id="SupabaseClient_rpc"   name="rpc"/>
+        <ownedOperation xmi:id="SupabaseClient_from"  name="from"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_AuthService" name="AuthService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls_PostgresDB"  name="PostgresDB"/>
+    </packagedElement>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  DEPENDENCIES (rendered as dotted arrows in Astah)            -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_login_auth"      client="cls_Login"       supplier="cls_AuthStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_login_settings"  client="cls_Login"       supplier="cls_SettingsStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_cours_prog"      client="cls_Cours"       supplier="cls_ProgressStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_vis_comp"        client="cls_Visualiseur" supplier="cls_Compiler"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_vis_settings"    client="cls_Visualiseur" supplier="cls_SettingsStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_vis_prog"        client="cls_Visualiseur" supplier="cls_ProgressStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_ex_prog"         client="cls_Exercices"   supplier="cls_ProgressStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_ex_modal"        client="cls_Exercices"   supplier="cls_ExerciseModal"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_modal_concept"   client="cls_ExerciseModal"   supplier="cls_ConceptAccordion"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_concept_row"     client="cls_ConceptAccordion" supplier="cls_ExerciseRow"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_dashboard_prog"  client="cls_Dashboard"   supplier="cls_ProgressStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_admin_prog"      client="cls_Admin"       supplier="cls_ProgressStore"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_admin_student"   client="cls_Admin"       supplier="cls_StudentDetail"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_admin_overview"  client="cls_Admin"       supplier="cls_AdminOverview"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_studentdetail_profile" client="cls_StudentDetail" supplier="cls_Profile"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_studentdetail_progress" client="cls_StudentDetail" supplier="cls_Progress"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_studentdetail_exercise" client="cls_StudentDetail" supplier="cls_Exercise"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_auth_supa"       client="cls_AuthStore"     supplier="cls_SupabaseClient"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_prog_supa"       client="cls_ProgressStore" supplier="cls_SupabaseClient"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_compiler_syntax" client="cls_Compiler"      supplier="cls_SyntaxResult"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_compiler_exec"   client="cls_Compiler"      supplier="cls_ExecutionResult"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_compiler_onstep" client="cls_Compiler"      supplier="cls_OnStep"/>
+
+  </uml:Model>
+</xmi:XMI>

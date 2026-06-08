@@ -1,0 +1,59 @@
+@startuml AlgoVisual - Sequence: Execution pas a pas
+title Diagramme de séquence — Exécution pas à pas dans le Visualiseur
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Élève" as User
+participant ":Visualiseur.tsx" as UI
+participant ":Compiler"        as Comp
+participant ":Editor overlay"  as Editor
+participant ":Console output"  as Output
+participant ":Variables panel" as VarPanel
+
+User -> UI : clic "Pas à pas"
+activate UI
+UI   -> Comp : validateSyntax(code)
+Comp --> UI  : { valid: true }
+
+UI   -> Comp : executeAlgorithm(code, onInput, onOutput, onStep)
+activate Comp
+
+loop pour chaque ligne exécutable
+    Comp -> UI   : onStep(lineIdx, vars, types)
+    UI   -> Editor   : setActiveLine(lineIdx)
+    UI   -> Editor   : fade les lignes ignorées (skippedSet)
+    UI   -> UI       : narration = describeStep(rawLine, vars)
+    note right of UI
+      Si la ligne est :
+       • Si/SinonSi → évalue la condition
+         → "VRAI ✅" ou "FAUX ❌"
+       • Affectation → "Affecte X à Y"
+       • TantQue → "continue / sortie"
+    end note
+    UI   -> VarPanel : afficher l'état des variables
+    UI   --> User    : attend clic "Suivant"
+
+    alt instruction = Ecrire(...)
+        Comp -> UI   : onOutput("texte")
+        UI   -> Output : push ligne (avec lineIdx source)
+        UI   -> Output : highlight + pulse jaune
+    else instruction = Lire(...)
+        Comp -> UI   : onInput("Entrez X")
+        UI   --> User : afficher prompt
+        User -> UI   : saisit valeur + OK
+        UI   --> Comp : valeur
+    end
+
+    User -> UI   : clic "Suivant"
+    UI   -> Comp : resolve stepSignal
+end
+
+Comp --> UI : ExecutionResult { output, variables }
+deactivate Comp
+
+UI   -> Output : "=== Terminé ==="
+UI   --> User  : exécution terminée
+deactivate UI
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml AlgoVisual - Sequence: Admin consulte un eleve
+title Diagramme de séquence — L'enseignant consulte la fiche d'un élève
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Enseignant\n(Admin)" as Admin
+participant ":Admin.tsx"        as AdminPage
+participant ":ProgressStore"    as Prog
+participant ":SupabaseClient"   as Supa
+database    "profiles + progress" as DB
+participant ":StudentDetail"    as Detail
+
+Admin -> AdminPage : ouvre l'onglet "Élèves"
+activate AdminPage
+
+AdminPage -> Prog : loadAllProgress()
+activate Prog
+Prog -> Supa : from('profiles').select() + from('progress').select()
+Supa -> DB   : SELECT all (RLS : admin autorisé)
+DB   --> Supa : liste complète
+Supa --> Prog : data
+deactivate Prog
+
+AdminPage --> Admin : liste des élèves\n(leçons faites, exercices, score moyen)
+
+Admin -> AdminPage : clic sur une ligne élève
+AdminPage -> Detail : <StudentDetail progress={prog} ... />
+activate Detail
+
+Detail -> Detail : calcule KPI (Exercices, Points,\nCours, Série) via useMemo
+Detail -> Detail : calcule scoreBuckets, conceptProgress,\ntypePerformance, activity
+Detail --> Admin : affiche 4 tuiles KPI + liste cours\n+ 4 graphiques (recharts)
+
+alt clic sur tuile "Exercices"
+  Admin -> Detail : toggleDetail('ex')
+  Detail --> Admin : liste "Terminés / Non terminés"\navec scores et difficulté
+end
+
+alt clic sur tuile "Points"
+  Admin -> Detail : toggleDetail('pts')
+  Detail --> Admin : liste par exercice\n(score% + points pondérés)
+end
+
+alt clic sur "Supprimer"
+  Admin -> AdminPage : confirme suppression
+  AdminPage -> Supa : rpc('delete_student', studentId)
+  Supa -> DB   : DELETE FROM auth.users WHERE id = ?\n(cascade → profiles → progress)
+  DB   --> Supa : ok
+  Supa --> AdminPage : ok
+  AdminPage --> Admin : rafraîchit la liste
+end
+
+deactivate Detail
+deactivate AdminPage
+
+@enduml

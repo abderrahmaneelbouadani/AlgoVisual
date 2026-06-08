@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Rounded square in the brand purple -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#6366F1"/>
+  <!-- Lucide Code2 glyph (</>) — centred, white strokes.
+       The 24-px lucide path is scaled 2× and translated to fit the 64-px box. -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+     transform="translate(8 8) scale(2)">
+    <polyline points="18 16 22 12 18 8"/>
+    <polyline points="6 8 2 12 6 16"/>
+    <line x1="14.5" x2="9.5" y1="4" y2="20"/>
+  </g>
+</svg>
